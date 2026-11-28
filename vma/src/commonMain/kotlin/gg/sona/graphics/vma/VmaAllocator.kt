@@ -46,6 +46,12 @@ internal class Block(val memory: VkDeviceMemory, val size: Long, val type: Int) 
     var mapCount = 0
 }
 
+/** The number of times a new block may halve, so that the first blocks of a memory type start at one eighth of the preferred size. */
+private const val NEW_BLOCK_SIZE_SHIFT_MAX = 3
+
+/** The largest block of a memory type that is not device local. Such a block takes system memory, which the process pays for. */
+private const val SYSTEM_BLOCK_SIZE = 32L shl 20
+
 /**
  * Suballocates Vulkan device memory, in the same way as the Vulkan Memory Allocator.
  * Each memory type has blocks that a two-level segregated fit allocator divides. Large or dedicated resources get their own memory.
@@ -365,7 +371,8 @@ class VmaAllocator(
 
     private fun blockSize(type: Int): Long {
         val heap = heapSize[typeHeap[type]]
-        return if (heap <= 1L shl 30) heap / 8 else preferredLargeHeapBlockSize
+        val size = if (heap <= 1L shl 30) heap / 8 else preferredLargeHeapBlockSize
+        return if (VkMemoryPropertyFlags.DeviceLocal in typeFlags[type]) size else minOf(size, SYSTEM_BLOCK_SIZE)
     }
 
     private fun allocateInBlock(size: Long, alignment: Long, type: Int, blockSize: Long, info: VmaAllocationCreateInfo): VmaAllocation? {
@@ -374,6 +381,12 @@ class VmaAllocator(
         for (block in list) block.tlsf.allocate(size, align)?.let { return suballocation(block, it, info) }
         if (VmaAllocationCreateFlags.NeverAllocate in info.flags) return null
         var tried = blockSize
+        val largest = list.maxOfOrNull { it.size } ?: 0L
+        for (shift in 0 until NEW_BLOCK_SIZE_SHIFT_MAX) {
+            val smaller = tried / 2
+            if (smaller <= largest || smaller < size * 2) break
+            tried = smaller
+        }
         repeat(4) {
             if (tried < size) return null
             val memory = allocateDeviceMemory(tried, type, VkBuffer.NULL, VkImage.NULL)
