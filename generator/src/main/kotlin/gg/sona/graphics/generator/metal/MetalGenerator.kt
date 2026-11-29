@@ -811,7 +811,7 @@ class MetalGenerator(private val dump: Dump, private val output: File) {
                     ret.startsWith("T") -> {
                         function.addParameter("out", LONG)
                         function.addStatement("val allocator: %T = %T.prefixAllocator(%T.ofAddress(out).reinterpret(%T.SIZE))", allocator, allocator, segment, metal(ret.drop(1)))
-                        function.addStatement("handle$name.invokeExact(%L) as %T", (listOf(CodeBlock.of("allocator"), CodeBlock.of("%T.ofAddress(function)", segment)) + args).joinToCode(", "), segment)
+                        function.addStatement("handle$name.invokeExact(%L) as %T", (listOf(CodeBlock.of("%T.ofAddress(function)", segment), CodeBlock.of("allocator")) + args).joinToCode(", "), segment)
                     }
                     ret == "V" -> function.addStatement("handle$name.invokeExact(%L)", (listOf(CodeBlock.of("%T.ofAddress(function)", segment)) + args).joinToCode(", "))
                     else -> function.returns(kotlinOf(ret)).addStatement("return handle$name.invokeExact(%L) as %T", (listOf(CodeBlock.of("%T.ofAddress(function)", segment)) + args).joinToCode(", "), kotlinOf(ret))
