@@ -38,12 +38,15 @@ import com.squareup.kotlinpoet.asTypeName
 import com.squareup.kotlinpoet.joinToCode
 import gg.sona.graphics.generator.metal.Dump
 import gg.sona.graphics.generator.metal.MetalGenerator
+import gg.sona.graphics.generator.win32.Win32Dump
+import gg.sona.graphics.generator.win32.Win32Generator
 import java.io.File
 
 fun main(args: Array<String>) {
     when (args[0]) {
         "vulkan" -> VulkanGenerator(Model(Registry(File(args[1]), setOf("win32", "xlib", "xlib_xrandr", "xcb", "wayland", "metal"))), File(args[2])).run()
         "metal" -> MetalGenerator(Dump(args.drop(2).map(::File)), File(args[1])).run()
+        "win32" -> Win32Generator(args.drop(2).map { Win32Dump(File(it).nameWithoutExtension, File(it)) }, File(args[1])).run()
         else -> error("Unknown binding ${args[0]}")
     }
 }
@@ -657,58 +660,7 @@ class VulkanGenerator(private val model: Model, private val output: File) {
                     .build()
             )
         }
-        writeInvokers(signatures)
-    }
-
-    private fun writeInvokers(signatures: Map<String, Pair<List<Char>, Char>>) {
-        fun kotlinOf(kind: Char): TypeName = when (kind) {
-            'B' -> com.squareup.kotlinpoet.BYTE; 'S' -> com.squareup.kotlinpoet.SHORT; 'I' -> INT; 'J' -> LONG
-            'F' -> com.squareup.kotlinpoet.FLOAT; 'D' -> com.squareup.kotlinpoet.DOUBLE; else -> UNIT
-        }
-        fun layoutOf(kind: Char) = MemberName(ClassName("java.lang.foreign", "ValueLayout"), when (kind) {
-            'B' -> "JAVA_BYTE"; 'S' -> "JAVA_SHORT"; 'I' -> "JAVA_INT"; 'J' -> "JAVA_LONG"; 'F' -> "JAVA_FLOAT"; else -> "JAVA_DOUBLE"
-        })
-        fun header(signature: String, params: List<Char>, ret: Char, vararg modifiers: KModifier) = FunSpec.builder("call$signature")
-            .addModifiers(KModifier.INTERNAL, *modifiers)
-            .addParameter("function", LONG)
-            .apply { params.forEachIndexed { i, kind -> addParameter("a$i", kotlinOf(kind)) } }
-            .returns(kotlinOf(ret))
-
-        val descriptor = ClassName("java.lang.foreign", "FunctionDescriptor")
-        val segment = ClassName("java.lang.foreign", "MemorySegment")
-        val handle = ClassName("java.lang.invoke", "MethodHandle")
-        val cFunction = ClassName("kotlinx.cinterop", "CFunction")
-        val toCPointer = MemberName("kotlinx.cinterop", "toCPointer", isExtension = true)
-        val invoke = MemberName("kotlinx.cinterop", "invoke", isExtension = true)
-
-        file("commonMain", "Invokers") {
-            for ((signature, shape) in signatures) addFunction(header(signature, shape.first, shape.second, KModifier.EXPECT).build())
-        }
-        file("jvmMain", "Invokers.jvm") {
-            addProperty(PropertySpec.builder("linker", ClassName("java.lang.foreign", "Linker"), KModifier.PRIVATE).initializer("%T.nativeLinker()", ClassName("java.lang.foreign", "Linker")).build())
-            for ((signature, shape) in signatures) {
-                val (params, ret) = shape
-                val layouts = params.map { CodeBlock.of("%M", layoutOf(it)) }
-                val create = if (ret == 'V') CodeBlock.of("%T.ofVoid(%L)", descriptor, layouts.joinToCode(", "))
-                else CodeBlock.of("%T.of(%L)", descriptor, (listOf(CodeBlock.of("%M", layoutOf(ret))) + layouts).joinToCode(", "))
-                addProperty(PropertySpec.builder("handle$signature", handle, KModifier.PRIVATE).initializer("linker.downcallHandle(%L)", create).build())
-                val arguments = (listOf(CodeBlock.of("%T.ofAddress(function)", segment)) + params.indices.map { CodeBlock.of("a$it") }).joinToCode(", ")
-                val call = CodeBlock.of("handle$signature.invokeExact(%L)", arguments)
-                addFunction(
-                    header(signature, params, ret, KModifier.ACTUAL)
-                        .apply { if (ret == 'V') addStatement("%L", call) else addStatement("return %L as %T", call, kotlinOf(ret)) }
-                        .build()
-                )
-            }
-        }
-        file("nativeMain", "Invokers.native") {
-            for ((signature, shape) in signatures) {
-                val (params, ret) = shape
-                val type = cFunction.parameterizedBy(LambdaTypeName.get(null, params.map { ParameterSpec.unnamed(kotlinOf(it)) }, kotlinOf(ret)))
-                val call = CodeBlock.of("function.%M<%T>()!!.%M(%L)", toCPointer, type, invoke, params.indices.map { CodeBlock.of("a$it") }.joinToCode(", "))
-                addFunction(header(signature, params, ret, KModifier.ACTUAL).apply { if (ret == 'V') addStatement("%L", call) else addStatement("return %L", call) }.build())
-            }
-        }
+        writeInvokers(signatures, ::file)
     }
 }
 
@@ -997,6 +949,57 @@ private class Method(
                 .build()
         }
         return methods
+    }
+}
+
+internal fun writeInvokers(signatures: Map<String, Pair<List<Char>, Char>>, file: (String, String, FileSpec.Builder.() -> Unit) -> Unit) {
+    fun kotlinOf(kind: Char): TypeName = when (kind) {
+        'B' -> com.squareup.kotlinpoet.BYTE; 'S' -> com.squareup.kotlinpoet.SHORT; 'I' -> INT; 'J' -> LONG
+        'F' -> com.squareup.kotlinpoet.FLOAT; 'D' -> com.squareup.kotlinpoet.DOUBLE; else -> UNIT
+    }
+    fun layoutOf(kind: Char) = MemberName(ClassName("java.lang.foreign", "ValueLayout"), when (kind) {
+        'B' -> "JAVA_BYTE"; 'S' -> "JAVA_SHORT"; 'I' -> "JAVA_INT"; 'J' -> "JAVA_LONG"; 'F' -> "JAVA_FLOAT"; else -> "JAVA_DOUBLE"
+    })
+    fun header(signature: String, params: List<Char>, ret: Char, vararg modifiers: KModifier) = FunSpec.builder("call$signature")
+        .addModifiers(KModifier.INTERNAL, *modifiers)
+        .addParameter("function", LONG)
+        .apply { params.forEachIndexed { i, kind -> addParameter("a$i", kotlinOf(kind)) } }
+        .returns(kotlinOf(ret))
+
+    val descriptor = ClassName("java.lang.foreign", "FunctionDescriptor")
+    val segment = ClassName("java.lang.foreign", "MemorySegment")
+    val handle = ClassName("java.lang.invoke", "MethodHandle")
+    val cFunction = ClassName("kotlinx.cinterop", "CFunction")
+    val toCPointer = MemberName("kotlinx.cinterop", "toCPointer", isExtension = true)
+    val invoke = MemberName("kotlinx.cinterop", "invoke", isExtension = true)
+
+    file("commonMain", "Invokers") {
+        for ((signature, shape) in signatures) addFunction(header(signature, shape.first, shape.second, KModifier.EXPECT).build())
+    }
+    file("jvmMain", "Invokers.jvm") {
+        addProperty(PropertySpec.builder("linker", ClassName("java.lang.foreign", "Linker"), KModifier.PRIVATE).initializer("%T.nativeLinker()", ClassName("java.lang.foreign", "Linker")).build())
+        for ((signature, shape) in signatures) {
+            val (params, ret) = shape
+            val layouts = params.map { CodeBlock.of("%M", layoutOf(it)) }
+            val create = if (ret == 'V') CodeBlock.of("%T.ofVoid(%L)", descriptor, layouts.joinToCode(", "))
+            else CodeBlock.of("%T.of(%L)", descriptor, (listOf(CodeBlock.of("%M", layoutOf(ret))) + layouts).joinToCode(", "))
+            addProperty(PropertySpec.builder("handle$signature", handle, KModifier.PRIVATE).initializer("linker.downcallHandle(%L)", create).build())
+            val arguments = (listOf(CodeBlock.of("%T.ofAddress(function)", segment)) + params.indices.map { CodeBlock.of("a$it") }).joinToCode(", ")
+            val call = CodeBlock.of("handle$signature.invokeExact(%L)", arguments)
+            addFunction(
+                header(signature, params, ret, KModifier.ACTUAL)
+                    .apply { if (ret == 'V') addStatement("%L", call) else addStatement("return %L as %T", call, kotlinOf(ret)) }
+                    .build()
+            )
+        }
+    }
+    file("nativeMain", "Invokers.native") {
+        for ((signature, shape) in signatures) {
+            val (params, ret) = shape
+            val type = cFunction.parameterizedBy(LambdaTypeName.get(null, params.map { ParameterSpec.unnamed(kotlinOf(it)) }, kotlinOf(ret)))
+            val call = CodeBlock.of("function.%M<%T>()!!.%M(%L)", toCPointer, type, invoke, params.indices.map { CodeBlock.of("a$it") }.joinToCode(", "))
+            addFunction(header(signature, params, ret, KModifier.ACTUAL).apply { if (ret == 'V') addStatement("%L", call) else addStatement("return %L", call) }.build())
+        }
     }
 }
 

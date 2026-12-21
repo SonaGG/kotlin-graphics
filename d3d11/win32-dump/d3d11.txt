@@ -1,0 +1,824 @@
+interface ID3D11DeviceChild : IUnknown 1841e5c8-16b0-489b-bcc8-44cfb0d5deae
+  GetDevice(out ppDevice: ID3D11Device**): void
+  GetPrivateData(guid: Guid*, pDataSize: uint*, out opt pData: void*): HRESULT
+  SetPrivateData(guid: Guid*, DataSize: uint, opt pData: void*): HRESULT
+  SetPrivateDataInterface(guid: Guid*, opt pData: void*): HRESULT
+interface ID3D11Resource : ID3D11DeviceChild dc8e63f3-d12b-4952-b47b-5e45026a862d
+  GetType(out pResourceDimension: D3D11_RESOURCE_DIMENSION*): void
+  SetEvictionPriority(EvictionPriority: uint): void
+  GetEvictionPriority(): uint
+interface ID3D11Buffer : ID3D11Resource 48570b85-d1ee-4fcd-a250-eb350722b037
+  GetDesc(out pDesc: D3D11_BUFFER_DESC*): void
+interface ID3D11Texture1D : ID3D11Resource f8fb5c27-c6b3-4f75-a4c8-439af2ef564c
+  GetDesc(out pDesc: D3D11_TEXTURE1D_DESC*): void
+interface ID3D11Texture2D : ID3D11Resource 6f15aaf2-d208-4e89-9ab4-489535d34f9c
+  GetDesc(out pDesc: D3D11_TEXTURE2D_DESC*): void
+interface ID3D11Texture3D : ID3D11Resource 037e866e-f56d-4357-a8af-9dabbe6e250e
+  GetDesc(out pDesc: D3D11_TEXTURE3D_DESC*): void
+interface ID3D11View : ID3D11DeviceChild 839d1216-bb2e-412b-b7f4-a9dbebe08ed1
+  GetResource(out ppResource: ID3D11Resource**): void
+interface ID3D11ShaderResourceView : ID3D11View b0e06fe0-8192-4e1a-b1ca-36d7414710b2
+  GetDesc(out pDesc: D3D11_SHADER_RESOURCE_VIEW_DESC*): void
+interface ID3D11RenderTargetView : ID3D11View dfdba067-0b8d-4865-875b-d7b4516cc164
+  GetDesc(out pDesc: D3D11_RENDER_TARGET_VIEW_DESC*): void
+interface ID3D11DepthStencilView : ID3D11View 9fdac92a-1876-48c3-afad-25b94f84a9b6
+  GetDesc(out pDesc: D3D11_DEPTH_STENCIL_VIEW_DESC*): void
+interface ID3D11UnorderedAccessView : ID3D11View 28acf509-7f5c-48f6-8611-f316010a6380
+  GetDesc(out pDesc: D3D11_UNORDERED_ACCESS_VIEW_DESC*): void
+interface ID3D11VertexShader : ID3D11DeviceChild 3b301d64-d678-4289-8897-22f8928b72f3
+interface ID3D11PixelShader : ID3D11DeviceChild ea82e40d-51dc-4f33-93d4-db7c9125ae8c
+interface ID3D11ComputeShader : ID3D11DeviceChild 4f5b196e-c2bd-495e-bd01-1fded38e4969
+interface ID3D11InputLayout : ID3D11DeviceChild e4819ddc-4cf0-4025-bd26-5de82a3e07b7
+interface ID3D11SamplerState : ID3D11DeviceChild da6fea51-564c-4487-9810-f0d0f9b4e3a5
+  GetDesc(out pDesc: D3D11_SAMPLER_DESC*): void
+interface ID3D11BlendState : ID3D11DeviceChild 75b68faa-347d-4159-8f45-a0640f01cd9a
+  GetDesc(out pDesc: D3D11_BLEND_DESC*): void
+interface ID3D11DepthStencilState : ID3D11DeviceChild 03823efb-8d8f-4e1c-9aa2-f64bb2cbfdf1
+  GetDesc(out pDesc: D3D11_DEPTH_STENCIL_DESC*): void
+interface ID3D11RasterizerState : ID3D11DeviceChild 9bb4ab81-ab1a-4d8f-b506-fc04200b6ee7
+  GetDesc(out pDesc: D3D11_RASTERIZER_DESC*): void
+interface ID3D11Asynchronous : ID3D11DeviceChild 4b35d0cd-1e15-4258-9c98-1b1333f6dd3b
+  GetDataSize(): uint
+interface ID3D11Query : ID3D11Asynchronous d6c00747-87b7-425e-b84d-44d108560afd
+  GetDesc(out pDesc: D3D11_QUERY_DESC*): void
+interface ID3D11CommandList : ID3D11DeviceChild a24bc4d1-769e-43f7-8013-98ff566c18e2
+  GetContextFlags(): uint
+interface ID3D11DeviceContext : ID3D11DeviceChild c0bfa96c-e089-44fb-8eaf-26f8796190da
+  VSSetConstantBuffers(StartSlot: uint, NumBuffers: uint, opt ppConstantBuffers: ID3D11Buffer**): void
+  PSSetShaderResources(StartSlot: uint, NumViews: uint, opt ppShaderResourceViews: ID3D11ShaderResourceView**): void
+  PSSetShader(opt pPixelShader: ID3D11PixelShader*, opt ppClassInstances: void**, NumClassInstances: uint): void
+  PSSetSamplers(StartSlot: uint, NumSamplers: uint, opt ppSamplers: ID3D11SamplerState**): void
+  VSSetShader(opt pVertexShader: ID3D11VertexShader*, opt ppClassInstances: void**, NumClassInstances: uint): void
+  DrawIndexed(IndexCount: uint, StartIndexLocation: uint, BaseVertexLocation: int): void
+  Draw(VertexCount: uint, StartVertexLocation: uint): void
+  Map(pResource: ID3D11Resource*, Subresource: uint, MapType: D3D11_MAP, MapFlags: uint, out opt pMappedResource: D3D11_MAPPED_SUBRESOURCE*): HRESULT
+  Unmap(pResource: ID3D11Resource*, Subresource: uint): void
+  PSSetConstantBuffers(StartSlot: uint, NumBuffers: uint, opt ppConstantBuffers: ID3D11Buffer**): void
+  IASetInputLayout(opt pInputLayout: ID3D11InputLayout*): void
+  IASetVertexBuffers(StartSlot: uint, NumBuffers: uint, opt ppVertexBuffers: ID3D11Buffer**, opt pStrides: uint*, opt pOffsets: uint*): void
+  IASetIndexBuffer(opt pIndexBuffer: ID3D11Buffer*, Format: DXGI_FORMAT, Offset: uint): void
+  DrawIndexedInstanced(IndexCountPerInstance: uint, InstanceCount: uint, StartIndexLocation: uint, BaseVertexLocation: int, StartInstanceLocation: uint): void
+  DrawInstanced(VertexCountPerInstance: uint, InstanceCount: uint, StartVertexLocation: uint, StartInstanceLocation: uint): void
+  GSSetConstantBuffers(StartSlot: uint, NumBuffers: uint, opt ppConstantBuffers: ID3D11Buffer**): void
+  GSSetShader(opt pShader: void*, opt ppClassInstances: void**, NumClassInstances: uint): void
+  IASetPrimitiveTopology(Topology: D3D_PRIMITIVE_TOPOLOGY): void
+  VSSetShaderResources(StartSlot: uint, NumViews: uint, opt ppShaderResourceViews: ID3D11ShaderResourceView**): void
+  VSSetSamplers(StartSlot: uint, NumSamplers: uint, opt ppSamplers: ID3D11SamplerState**): void
+  Begin(pAsync: ID3D11Asynchronous*): void
+  End(pAsync: ID3D11Asynchronous*): void
+  GetData(pAsync: ID3D11Asynchronous*, out opt pData: void*, DataSize: uint, GetDataFlags: uint): HRESULT!
+  SetPredication(opt pPredicate: void*, PredicateValue: bool): void
+  GSSetShaderResources(StartSlot: uint, NumViews: uint, opt ppShaderResourceViews: ID3D11ShaderResourceView**): void
+  GSSetSamplers(StartSlot: uint, NumSamplers: uint, opt ppSamplers: ID3D11SamplerState**): void
+  OMSetRenderTargets(NumViews: uint, opt ppRenderTargetViews: ID3D11RenderTargetView**, opt pDepthStencilView: ID3D11DepthStencilView*): void
+  OMSetRenderTargetsAndUnorderedAccessViews(NumRTVs: uint, opt ppRenderTargetViews: ID3D11RenderTargetView**, opt pDepthStencilView: ID3D11DepthStencilView*, UAVStartSlot: uint, NumUAVs: uint, opt ppUnorderedAccessViews: ID3D11UnorderedAccessView**, opt pUAVInitialCounts: uint*): void
+  OMSetBlendState(opt pBlendState: ID3D11BlendState*, opt BlendFactor: float*, SampleMask: uint): void
+  OMSetDepthStencilState(opt pDepthStencilState: ID3D11DepthStencilState*, StencilRef: uint): void
+  SOSetTargets(NumBuffers: uint, opt ppSOTargets: ID3D11Buffer**, opt pOffsets: uint*): void
+  DrawAuto(): void
+  DrawIndexedInstancedIndirect(pBufferForArgs: ID3D11Buffer*, AlignedByteOffsetForArgs: uint): void
+  DrawInstancedIndirect(pBufferForArgs: ID3D11Buffer*, AlignedByteOffsetForArgs: uint): void
+  Dispatch(ThreadGroupCountX: uint, ThreadGroupCountY: uint, ThreadGroupCountZ: uint): void
+  DispatchIndirect(pBufferForArgs: ID3D11Buffer*, AlignedByteOffsetForArgs: uint): void
+  RSSetState(opt pRasterizerState: ID3D11RasterizerState*): void
+  RSSetViewports(NumViewports: uint, opt pViewports: D3D11_VIEWPORT*): void
+  RSSetScissorRects(NumRects: uint, opt pRects: RECT*): void
+  CopySubresourceRegion(pDstResource: ID3D11Resource*, DstSubresource: uint, DstX: uint, DstY: uint, DstZ: uint, pSrcResource: ID3D11Resource*, SrcSubresource: uint, opt pSrcBox: D3D11_BOX*): void
+  CopyResource(pDstResource: ID3D11Resource*, pSrcResource: ID3D11Resource*): void
+  UpdateSubresource(pDstResource: ID3D11Resource*, DstSubresource: uint, opt pDstBox: D3D11_BOX*, pSrcData: void*, SrcRowPitch: uint, SrcDepthPitch: uint): void
+  CopyStructureCount(pDstBuffer: ID3D11Buffer*, DstAlignedByteOffset: uint, pSrcView: ID3D11UnorderedAccessView*): void
+  ClearRenderTargetView(pRenderTargetView: ID3D11RenderTargetView*, ColorRGBA: float*): void
+  ClearUnorderedAccessViewUint(pUnorderedAccessView: ID3D11UnorderedAccessView*, Values: uint*): void
+  ClearUnorderedAccessViewFloat(pUnorderedAccessView: ID3D11UnorderedAccessView*, Values: float*): void
+  ClearDepthStencilView(pDepthStencilView: ID3D11DepthStencilView*, ClearFlags: uint, Depth: float, Stencil: byte): void
+  GenerateMips(pShaderResourceView: ID3D11ShaderResourceView*): void
+  SetResourceMinLOD(pResource: ID3D11Resource*, MinLOD: float): void
+  GetResourceMinLOD(pResource: ID3D11Resource*): float
+  ResolveSubresource(pDstResource: ID3D11Resource*, DstSubresource: uint, pSrcResource: ID3D11Resource*, SrcSubresource: uint, Format: DXGI_FORMAT): void
+  ExecuteCommandList(pCommandList: ID3D11CommandList*, RestoreContextState: bool): void
+  HSSetShaderResources(StartSlot: uint, NumViews: uint, opt ppShaderResourceViews: ID3D11ShaderResourceView**): void
+  HSSetShader(opt pHullShader: void*, opt ppClassInstances: void**, NumClassInstances: uint): void
+  HSSetSamplers(StartSlot: uint, NumSamplers: uint, opt ppSamplers: ID3D11SamplerState**): void
+  HSSetConstantBuffers(StartSlot: uint, NumBuffers: uint, opt ppConstantBuffers: ID3D11Buffer**): void
+  DSSetShaderResources(StartSlot: uint, NumViews: uint, opt ppShaderResourceViews: ID3D11ShaderResourceView**): void
+  DSSetShader(opt pDomainShader: void*, opt ppClassInstances: void**, NumClassInstances: uint): void
+  DSSetSamplers(StartSlot: uint, NumSamplers: uint, opt ppSamplers: ID3D11SamplerState**): void
+  DSSetConstantBuffers(StartSlot: uint, NumBuffers: uint, opt ppConstantBuffers: ID3D11Buffer**): void
+  CSSetShaderResources(StartSlot: uint, NumViews: uint, opt ppShaderResourceViews: ID3D11ShaderResourceView**): void
+  CSSetUnorderedAccessViews(StartSlot: uint, NumUAVs: uint, opt ppUnorderedAccessViews: ID3D11UnorderedAccessView**, opt pUAVInitialCounts: uint*): void
+  CSSetShader(opt pComputeShader: ID3D11ComputeShader*, opt ppClassInstances: void**, NumClassInstances: uint): void
+  CSSetSamplers(StartSlot: uint, NumSamplers: uint, opt ppSamplers: ID3D11SamplerState**): void
+  CSSetConstantBuffers(StartSlot: uint, NumBuffers: uint, opt ppConstantBuffers: ID3D11Buffer**): void
+  VSGetConstantBuffers(StartSlot: uint, NumBuffers: uint, out opt ppConstantBuffers: ID3D11Buffer**): void
+  PSGetShaderResources(StartSlot: uint, NumViews: uint, out opt ppShaderResourceViews: ID3D11ShaderResourceView**): void
+  PSGetShader(out ppPixelShader: ID3D11PixelShader**, out opt ppClassInstances: void**, opt pNumClassInstances: uint*): void
+  PSGetSamplers(StartSlot: uint, NumSamplers: uint, out opt ppSamplers: ID3D11SamplerState**): void
+  VSGetShader(out ppVertexShader: ID3D11VertexShader**, out opt ppClassInstances: void**, opt pNumClassInstances: uint*): void
+  PSGetConstantBuffers(StartSlot: uint, NumBuffers: uint, out opt ppConstantBuffers: ID3D11Buffer**): void
+  IAGetInputLayout(out ppInputLayout: ID3D11InputLayout**): void
+  IAGetVertexBuffers(StartSlot: uint, NumBuffers: uint, out opt ppVertexBuffers: ID3D11Buffer**, out opt pStrides: uint*, out opt pOffsets: uint*): void
+  IAGetIndexBuffer(out opt pIndexBuffer: ID3D11Buffer**, out opt Format: DXGI_FORMAT*, out opt Offset: uint*): void
+  GSGetConstantBuffers(StartSlot: uint, NumBuffers: uint, out opt ppConstantBuffers: ID3D11Buffer**): void
+  GSGetShader(out ppGeometryShader: void**, out opt ppClassInstances: void**, opt pNumClassInstances: uint*): void
+  IAGetPrimitiveTopology(out pTopology: D3D_PRIMITIVE_TOPOLOGY*): void
+  VSGetShaderResources(StartSlot: uint, NumViews: uint, out opt ppShaderResourceViews: ID3D11ShaderResourceView**): void
+  VSGetSamplers(StartSlot: uint, NumSamplers: uint, out opt ppSamplers: ID3D11SamplerState**): void
+  GetPredication(out opt ppPredicate: void**, out opt pPredicateValue: bool*): void
+  GSGetShaderResources(StartSlot: uint, NumViews: uint, out opt ppShaderResourceViews: ID3D11ShaderResourceView**): void
+  GSGetSamplers(StartSlot: uint, NumSamplers: uint, out opt ppSamplers: ID3D11SamplerState**): void
+  OMGetRenderTargets(NumViews: uint, out opt ppRenderTargetViews: ID3D11RenderTargetView**, out opt ppDepthStencilView: ID3D11DepthStencilView**): void
+  OMGetRenderTargetsAndUnorderedAccessViews(NumRTVs: uint, out opt ppRenderTargetViews: ID3D11RenderTargetView**, out opt ppDepthStencilView: ID3D11DepthStencilView**, UAVStartSlot: uint, NumUAVs: uint, out opt ppUnorderedAccessViews: ID3D11UnorderedAccessView**): void
+  OMGetBlendState(out opt ppBlendState: ID3D11BlendState**, out opt BlendFactor: float*, out opt pSampleMask: uint*): void
+  OMGetDepthStencilState(out opt ppDepthStencilState: ID3D11DepthStencilState**, out opt pStencilRef: uint*): void
+  SOGetTargets(NumBuffers: uint, out opt ppSOTargets: ID3D11Buffer**): void
+  RSGetState(out ppRasterizerState: ID3D11RasterizerState**): void
+  RSGetViewports(pNumViewports: uint*, out opt pViewports: D3D11_VIEWPORT*): void
+  RSGetScissorRects(pNumRects: uint*, out opt pRects: RECT*): void
+  HSGetShaderResources(StartSlot: uint, NumViews: uint, out opt ppShaderResourceViews: ID3D11ShaderResourceView**): void
+  HSGetShader(out ppHullShader: void**, out opt ppClassInstances: void**, opt pNumClassInstances: uint*): void
+  HSGetSamplers(StartSlot: uint, NumSamplers: uint, out opt ppSamplers: ID3D11SamplerState**): void
+  HSGetConstantBuffers(StartSlot: uint, NumBuffers: uint, out opt ppConstantBuffers: ID3D11Buffer**): void
+  DSGetShaderResources(StartSlot: uint, NumViews: uint, out opt ppShaderResourceViews: ID3D11ShaderResourceView**): void
+  DSGetShader(out ppDomainShader: void**, out opt ppClassInstances: void**, opt pNumClassInstances: uint*): void
+  DSGetSamplers(StartSlot: uint, NumSamplers: uint, out opt ppSamplers: ID3D11SamplerState**): void
+  DSGetConstantBuffers(StartSlot: uint, NumBuffers: uint, out opt ppConstantBuffers: ID3D11Buffer**): void
+  CSGetShaderResources(StartSlot: uint, NumViews: uint, out opt ppShaderResourceViews: ID3D11ShaderResourceView**): void
+  CSGetUnorderedAccessViews(StartSlot: uint, NumUAVs: uint, out opt ppUnorderedAccessViews: ID3D11UnorderedAccessView**): void
+  CSGetShader(out ppComputeShader: ID3D11ComputeShader**, out opt ppClassInstances: void**, opt pNumClassInstances: uint*): void
+  CSGetSamplers(StartSlot: uint, NumSamplers: uint, out opt ppSamplers: ID3D11SamplerState**): void
+  CSGetConstantBuffers(StartSlot: uint, NumBuffers: uint, out opt ppConstantBuffers: ID3D11Buffer**): void
+  ClearState(): void
+  Flush(): void
+  GetType(): D3D11_DEVICE_CONTEXT_TYPE
+  GetContextFlags(): uint
+  FinishCommandList(RestoreDeferredContextState: bool, out opt ppCommandList: ID3D11CommandList**): HRESULT
+interface ID3D11DeviceContext1 : ID3D11DeviceContext bb2c6faa-b5fb-4082-8e6b-388b8cfa90e1
+  CopySubresourceRegion1(pDstResource: ID3D11Resource*, DstSubresource: uint, DstX: uint, DstY: uint, DstZ: uint, pSrcResource: ID3D11Resource*, SrcSubresource: uint, opt pSrcBox: D3D11_BOX*, CopyFlags: uint): void
+  UpdateSubresource1(pDstResource: ID3D11Resource*, DstSubresource: uint, opt pDstBox: D3D11_BOX*, pSrcData: void*, SrcRowPitch: uint, SrcDepthPitch: uint, CopyFlags: uint): void
+  DiscardResource(pResource: ID3D11Resource*): void
+  DiscardView(pResourceView: ID3D11View*): void
+  VSSetConstantBuffers1(StartSlot: uint, NumBuffers: uint, opt ppConstantBuffers: ID3D11Buffer**, opt pFirstConstant: uint*, opt pNumConstants: uint*): void
+  HSSetConstantBuffers1(StartSlot: uint, NumBuffers: uint, opt ppConstantBuffers: ID3D11Buffer**, opt pFirstConstant: uint*, opt pNumConstants: uint*): void
+  DSSetConstantBuffers1(StartSlot: uint, NumBuffers: uint, opt ppConstantBuffers: ID3D11Buffer**, opt pFirstConstant: uint*, opt pNumConstants: uint*): void
+  GSSetConstantBuffers1(StartSlot: uint, NumBuffers: uint, opt ppConstantBuffers: ID3D11Buffer**, opt pFirstConstant: uint*, opt pNumConstants: uint*): void
+  PSSetConstantBuffers1(StartSlot: uint, NumBuffers: uint, opt ppConstantBuffers: ID3D11Buffer**, opt pFirstConstant: uint*, opt pNumConstants: uint*): void
+  CSSetConstantBuffers1(StartSlot: uint, NumBuffers: uint, opt ppConstantBuffers: ID3D11Buffer**, opt pFirstConstant: uint*, opt pNumConstants: uint*): void
+  VSGetConstantBuffers1(StartSlot: uint, NumBuffers: uint, out opt ppConstantBuffers: ID3D11Buffer**, out opt pFirstConstant: uint*, out opt pNumConstants: uint*): void
+  HSGetConstantBuffers1(StartSlot: uint, NumBuffers: uint, out opt ppConstantBuffers: ID3D11Buffer**, out opt pFirstConstant: uint*, out opt pNumConstants: uint*): void
+  DSGetConstantBuffers1(StartSlot: uint, NumBuffers: uint, out opt ppConstantBuffers: ID3D11Buffer**, out opt pFirstConstant: uint*, out opt pNumConstants: uint*): void
+  GSGetConstantBuffers1(StartSlot: uint, NumBuffers: uint, out opt ppConstantBuffers: ID3D11Buffer**, out opt pFirstConstant: uint*, out opt pNumConstants: uint*): void
+  PSGetConstantBuffers1(StartSlot: uint, NumBuffers: uint, out opt ppConstantBuffers: ID3D11Buffer**, out opt pFirstConstant: uint*, out opt pNumConstants: uint*): void
+  CSGetConstantBuffers1(StartSlot: uint, NumBuffers: uint, out opt ppConstantBuffers: ID3D11Buffer**, out opt pFirstConstant: uint*, out opt pNumConstants: uint*): void
+  SwapDeviceContextState(pState: void*, out opt ppPreviousState: void**): void
+  ClearView(pView: ID3D11View*, Color: float*, opt pRect: RECT*, NumRects: uint): void
+  DiscardView1(pResourceView: ID3D11View*, opt pRects: RECT*, NumRects: uint): void
+interface ID3D11Device : IUnknown db6f6ddb-ac77-4e88-8253-819df9bbf140
+  CreateBuffer(pDesc: D3D11_BUFFER_DESC*, opt pInitialData: D3D11_SUBRESOURCE_DATA*, out opt ppBuffer: ID3D11Buffer**): HRESULT
+  CreateTexture1D(pDesc: D3D11_TEXTURE1D_DESC*, opt pInitialData: D3D11_SUBRESOURCE_DATA*, out opt ppTexture1D: ID3D11Texture1D**): HRESULT
+  CreateTexture2D(pDesc: D3D11_TEXTURE2D_DESC*, opt pInitialData: D3D11_SUBRESOURCE_DATA*, out opt ppTexture2D: ID3D11Texture2D**): HRESULT
+  CreateTexture3D(pDesc: D3D11_TEXTURE3D_DESC*, opt pInitialData: D3D11_SUBRESOURCE_DATA*, out opt ppTexture3D: ID3D11Texture3D**): HRESULT
+  CreateShaderResourceView(pResource: ID3D11Resource*, opt pDesc: D3D11_SHADER_RESOURCE_VIEW_DESC*, out opt ppSRView: ID3D11ShaderResourceView**): HRESULT
+  CreateUnorderedAccessView(pResource: ID3D11Resource*, opt pDesc: D3D11_UNORDERED_ACCESS_VIEW_DESC*, out opt ppUAView: ID3D11UnorderedAccessView**): HRESULT
+  CreateRenderTargetView(pResource: ID3D11Resource*, opt pDesc: D3D11_RENDER_TARGET_VIEW_DESC*, out opt ppRTView: ID3D11RenderTargetView**): HRESULT
+  CreateDepthStencilView(pResource: ID3D11Resource*, opt pDesc: D3D11_DEPTH_STENCIL_VIEW_DESC*, out opt ppDepthStencilView: ID3D11DepthStencilView**): HRESULT
+  CreateInputLayout(pInputElementDescs: D3D11_INPUT_ELEMENT_DESC*, NumElements: uint, pShaderBytecodeWithInputSignature: void*, BytecodeLength: nuint, out opt ppInputLayout: ID3D11InputLayout**): HRESULT
+  CreateVertexShader(pShaderBytecode: void*, BytecodeLength: nuint, opt pClassLinkage: void*, out opt ppVertexShader: ID3D11VertexShader**): HRESULT
+  CreateGeometryShader(pShaderBytecode: void*, BytecodeLength: nuint, opt pClassLinkage: void*, out opt ppGeometryShader: void**): HRESULT
+  CreateGeometryShaderWithStreamOutput(pShaderBytecode: void*, BytecodeLength: nuint, opt pSODeclaration: D3D11_SO_DECLARATION_ENTRY*, NumEntries: uint, opt pBufferStrides: uint*, NumStrides: uint, RasterizedStream: uint, opt pClassLinkage: void*, out opt ppGeometryShader: void**): HRESULT
+  CreatePixelShader(pShaderBytecode: void*, BytecodeLength: nuint, opt pClassLinkage: void*, out opt ppPixelShader: ID3D11PixelShader**): HRESULT
+  CreateHullShader(pShaderBytecode: void*, BytecodeLength: nuint, opt pClassLinkage: void*, out opt ppHullShader: void**): HRESULT
+  CreateDomainShader(pShaderBytecode: void*, BytecodeLength: nuint, opt pClassLinkage: void*, out opt ppDomainShader: void**): HRESULT
+  CreateComputeShader(pShaderBytecode: void*, BytecodeLength: nuint, opt pClassLinkage: void*, out opt ppComputeShader: ID3D11ComputeShader**): HRESULT
+  CreateClassLinkage(out ppLinkage: void**): HRESULT
+  CreateBlendState(pBlendStateDesc: D3D11_BLEND_DESC*, out opt ppBlendState: ID3D11BlendState**): HRESULT
+  CreateDepthStencilState(pDepthStencilDesc: D3D11_DEPTH_STENCIL_DESC*, out opt ppDepthStencilState: ID3D11DepthStencilState**): HRESULT
+  CreateRasterizerState(pRasterizerDesc: D3D11_RASTERIZER_DESC*, out opt ppRasterizerState: ID3D11RasterizerState**): HRESULT
+  CreateSamplerState(pSamplerDesc: D3D11_SAMPLER_DESC*, out opt ppSamplerState: ID3D11SamplerState**): HRESULT
+  CreateQuery(pQueryDesc: D3D11_QUERY_DESC*, out opt ppQuery: ID3D11Query**): HRESULT
+  CreatePredicate(pPredicateDesc: D3D11_QUERY_DESC*, out opt ppPredicate: void**): HRESULT
+  CreateCounter(pCounterDesc: D3D11_COUNTER_DESC*, out opt ppCounter: void**): HRESULT
+  CreateDeferredContext(ContextFlags: uint, out opt ppDeferredContext: ID3D11DeviceContext**): HRESULT
+  OpenSharedResource(hResource: handle, ReturnedInterface: Guid*, out opt ppResource: void**): HRESULT
+  CheckFormatSupport(Format: DXGI_FORMAT, out pFormatSupport: uint*): HRESULT
+  CheckMultisampleQualityLevels(Format: DXGI_FORMAT, SampleCount: uint, out pNumQualityLevels: uint*): HRESULT
+  CheckCounterInfo(out pCounterInfo: D3D11_COUNTER_INFO*): void
+  CheckCounter(pDesc: D3D11_COUNTER_DESC*, out pType: D3D11_COUNTER_TYPE*, out pActiveCounters: uint*, out opt szName: void*, opt pNameLength: uint*, out opt szUnits: void*, opt pUnitsLength: uint*, out opt szDescription: void*, opt pDescriptionLength: uint*): HRESULT
+  CheckFeatureSupport(Feature: D3D11_FEATURE, out pFeatureSupportData: void*, FeatureSupportDataSize: uint): HRESULT!
+  GetPrivateData(guid: Guid*, pDataSize: uint*, out opt pData: void*): HRESULT
+  SetPrivateData(guid: Guid*, DataSize: uint, opt pData: void*): HRESULT
+  SetPrivateDataInterface(guid: Guid*, opt pData: void*): HRESULT
+  GetFeatureLevel(): D3D_FEATURE_LEVEL
+  GetCreationFlags(): uint
+  GetDeviceRemovedReason(): HRESULT!
+  GetImmediateContext(out ppImmediateContext: ID3D11DeviceContext**): void
+  SetExceptionMode(RaiseFlags: uint): HRESULT
+  GetExceptionMode(): uint
+function d3d11.dll D3D11CreateDevice(opt pAdapter: IDXGIAdapter*, DriverType: D3D_DRIVER_TYPE, Software: handle, Flags: uint, opt pFeatureLevels: D3D_FEATURE_LEVEL*, FeatureLevels: uint, SDKVersion: uint, out opt ppDevice: ID3D11Device**, out opt pFeatureLevel: D3D_FEATURE_LEVEL*, out opt ppImmediateContext: ID3D11DeviceContext**): HRESULT!
+function d3dcompiler_47.dll D3DCompile(pSrcData: void*, SrcDataSize: nuint, opt pSourceName: cstr, opt pDefines: D3D_SHADER_MACRO*, opt pInclude: void*, opt pEntrypoint: cstr, pTarget: cstr, Flags1: uint, Flags2: uint, out ppCode: ID3D10Blob**, out opt ppErrorMsgs: ID3D10Blob**): HRESULT!
+enum D3D11_BIND_FLAG
+  VERTEX_BUFFER = 1
+  INDEX_BUFFER = 2
+  CONSTANT_BUFFER = 4
+  SHADER_RESOURCE = 8
+  STREAM_OUTPUT = 16
+  RENDER_TARGET = 32
+  DEPTH_STENCIL = 64
+  UNORDERED_ACCESS = 128
+  DECODER = 512
+  VIDEO_ENCODER = 1024
+enum D3D11_BLEND
+  ZERO = 1
+  ONE = 2
+  SRC_COLOR = 3
+  INV_SRC_COLOR = 4
+  SRC_ALPHA = 5
+  INV_SRC_ALPHA = 6
+  DEST_ALPHA = 7
+  INV_DEST_ALPHA = 8
+  DEST_COLOR = 9
+  INV_DEST_COLOR = 10
+  SRC_ALPHA_SAT = 11
+  BLEND_FACTOR = 14
+  INV_BLEND_FACTOR = 15
+  SRC1_COLOR = 16
+  INV_SRC1_COLOR = 17
+  SRC1_ALPHA = 18
+  INV_SRC1_ALPHA = 19
+enum D3D11_BLEND_OP
+  ADD = 1
+  SUBTRACT = 2
+  REV_SUBTRACT = 3
+  MIN = 4
+  MAX = 5
+enum D3D11_CLEAR_FLAG
+  DEPTH = 1
+  STENCIL = 2
+enum D3D11_COMPARISON_FUNC
+  NEVER = 1
+  LESS = 2
+  EQUAL = 3
+  LESS_EQUAL = 4
+  GREATER = 5
+  NOT_EQUAL = 6
+  GREATER_EQUAL = 7
+  ALWAYS = 8
+enum D3D11_COUNTER
+  DEVICE_DEPENDENT_0 = 1073741824
+enum D3D11_COUNTER_TYPE
+  FLOAT32 = 0
+  UINT16 = 1
+  UINT32 = 2
+  UINT64 = 3
+enum D3D11_CPU_ACCESS_FLAG
+  WRITE = 65536
+  READ = 131072
+enum D3D11_CREATE_DEVICE_FLAG
+  SINGLETHREADED = 1
+  DEBUG = 2
+  SWITCH_TO_REF = 4
+  PREVENT_INTERNAL_THREADING_OPTIMIZATIONS = 8
+  BGRA_SUPPORT = 32
+  DEBUGGABLE = 64
+  PREVENT_ALTERING_LAYER_SETTINGS_FROM_REGISTRY = 128
+  DISABLE_GPU_TIMEOUT = 256
+  VIDEO_SUPPORT = 2048
+enum D3D11_CULL_MODE
+  NONE = 1
+  FRONT = 2
+  BACK = 3
+enum D3D11_DEPTH_WRITE_MASK
+  ZERO = 0
+  ALL = 1
+enum D3D11_DEVICE_CONTEXT_TYPE
+  IMMEDIATE = 0
+  DEFERRED = 1
+enum D3D11_DSV_DIMENSION
+  UNKNOWN = 0
+  TEXTURE1D = 1
+  TEXTURE1DARRAY = 2
+  TEXTURE2D = 3
+  TEXTURE2DARRAY = 4
+  TEXTURE2DMS = 5
+  TEXTURE2DMSARRAY = 6
+enum D3D11_FEATURE
+  THREADING = 0
+  DOUBLES = 1
+  FORMAT_SUPPORT = 2
+  FORMAT_SUPPORT2 = 3
+  D3D10_X_HARDWARE_OPTIONS = 4
+  D3D11_OPTIONS = 5
+  ARCHITECTURE_INFO = 6
+  D3D9_OPTIONS = 7
+  SHADER_MIN_PRECISION_SUPPORT = 8
+  D3D9_SHADOW_SUPPORT = 9
+  D3D11_OPTIONS1 = 10
+  D3D9_SIMPLE_INSTANCING_SUPPORT = 11
+  MARKER_SUPPORT = 12
+  D3D9_OPTIONS1 = 13
+  D3D11_OPTIONS2 = 14
+  D3D11_OPTIONS3 = 15
+  GPU_VIRTUAL_ADDRESS_SUPPORT = 16
+  D3D11_OPTIONS4 = 17
+  SHADER_CACHE = 18
+  D3D11_OPTIONS5 = 19
+  DISPLAYABLE = 20
+  D3D11_OPTIONS6 = 21
+enum D3D11_FILL_MODE
+  WIREFRAME = 2
+  SOLID = 3
+enum D3D11_FILTER
+  MIN_MAG_MIP_POINT = 0
+  MIN_MAG_POINT_MIP_LINEAR = 1
+  MIN_POINT_MAG_LINEAR_MIP_POINT = 4
+  MIN_POINT_MAG_MIP_LINEAR = 5
+  MIN_LINEAR_MAG_MIP_POINT = 16
+  MIN_LINEAR_MAG_POINT_MIP_LINEAR = 17
+  MIN_MAG_LINEAR_MIP_POINT = 20
+  MIN_MAG_MIP_LINEAR = 21
+  ANISOTROPIC = 85
+  COMPARISON_MIN_MAG_MIP_POINT = 128
+  COMPARISON_MIN_MAG_POINT_MIP_LINEAR = 129
+  COMPARISON_MIN_POINT_MAG_LINEAR_MIP_POINT = 132
+  COMPARISON_MIN_POINT_MAG_MIP_LINEAR = 133
+  COMPARISON_MIN_LINEAR_MAG_MIP_POINT = 144
+  COMPARISON_MIN_LINEAR_MAG_POINT_MIP_LINEAR = 145
+  COMPARISON_MIN_MAG_LINEAR_MIP_POINT = 148
+  COMPARISON_MIN_MAG_MIP_LINEAR = 149
+  COMPARISON_ANISOTROPIC = 213
+  MINIMUM_MIN_MAG_MIP_POINT = 256
+  MINIMUM_MIN_MAG_POINT_MIP_LINEAR = 257
+  MINIMUM_MIN_POINT_MAG_LINEAR_MIP_POINT = 260
+  MINIMUM_MIN_POINT_MAG_MIP_LINEAR = 261
+  MINIMUM_MIN_LINEAR_MAG_MIP_POINT = 272
+  MINIMUM_MIN_LINEAR_MAG_POINT_MIP_LINEAR = 273
+  MINIMUM_MIN_MAG_LINEAR_MIP_POINT = 276
+  MINIMUM_MIN_MAG_MIP_LINEAR = 277
+  MINIMUM_ANISOTROPIC = 341
+  MAXIMUM_MIN_MAG_MIP_POINT = 384
+  MAXIMUM_MIN_MAG_POINT_MIP_LINEAR = 385
+  MAXIMUM_MIN_POINT_MAG_LINEAR_MIP_POINT = 388
+  MAXIMUM_MIN_POINT_MAG_MIP_LINEAR = 389
+  MAXIMUM_MIN_LINEAR_MAG_MIP_POINT = 400
+  MAXIMUM_MIN_LINEAR_MAG_POINT_MIP_LINEAR = 401
+  MAXIMUM_MIN_MAG_LINEAR_MIP_POINT = 404
+  MAXIMUM_MIN_MAG_MIP_LINEAR = 405
+  MAXIMUM_ANISOTROPIC = 469
+enum D3D11_FORMAT_SUPPORT
+  BUFFER = 1
+  IA_VERTEX_BUFFER = 2
+  IA_INDEX_BUFFER = 4
+  SO_BUFFER = 8
+  TEXTURE1D = 16
+  TEXTURE2D = 32
+  TEXTURE3D = 64
+  TEXTURECUBE = 128
+  SHADER_LOAD = 256
+  SHADER_SAMPLE = 512
+  SHADER_SAMPLE_COMPARISON = 1024
+  SHADER_SAMPLE_MONO_TEXT = 2048
+  MIP = 4096
+  MIP_AUTOGEN = 8192
+  RENDER_TARGET = 16384
+  BLENDABLE = 32768
+  DEPTH_STENCIL = 65536
+  CPU_LOCKABLE = 131072
+  MULTISAMPLE_RESOLVE = 262144
+  DISPLAY = 524288
+  CAST_WITHIN_BIT_LAYOUT = 1048576
+  MULTISAMPLE_RENDERTARGET = 2097152
+  MULTISAMPLE_LOAD = 4194304
+  SHADER_GATHER = 8388608
+  BACK_BUFFER_CAST = 16777216
+  TYPED_UNORDERED_ACCESS_VIEW = 33554432
+  SHADER_GATHER_COMPARISON = 67108864
+  DECODER_OUTPUT = 134217728
+  VIDEO_PROCESSOR_OUTPUT = 268435456
+  VIDEO_PROCESSOR_INPUT = 536870912
+  VIDEO_ENCODER = 1073741824
+enum D3D11_INPUT_CLASSIFICATION
+  VERTEX_DATA = 0
+  INSTANCE_DATA = 1
+enum D3D11_MAP
+  READ = 1
+  WRITE = 2
+  READ_WRITE = 3
+  WRITE_DISCARD = 4
+  WRITE_NO_OVERWRITE = 5
+enum D3D11_MAP_FLAG
+  DO_NOT_WAIT = 1048576
+enum D3D11_QUERY
+  EVENT = 0
+  OCCLUSION = 1
+  TIMESTAMP = 2
+  TIMESTAMP_DISJOINT = 3
+  PIPELINE_STATISTICS = 4
+  OCCLUSION_PREDICATE = 5
+  SO_STATISTICS = 6
+  SO_OVERFLOW_PREDICATE = 7
+  SO_STATISTICS_STREAM0 = 8
+  SO_OVERFLOW_PREDICATE_STREAM0 = 9
+  SO_STATISTICS_STREAM1 = 10
+  SO_OVERFLOW_PREDICATE_STREAM1 = 11
+  SO_STATISTICS_STREAM2 = 12
+  SO_OVERFLOW_PREDICATE_STREAM2 = 13
+  SO_STATISTICS_STREAM3 = 14
+  SO_OVERFLOW_PREDICATE_STREAM3 = 15
+enum D3D11_RESOURCE_DIMENSION
+  UNKNOWN = 0
+  BUFFER = 1
+  TEXTURE1D = 2
+  TEXTURE2D = 3
+  TEXTURE3D = 4
+enum D3D11_RESOURCE_MISC_FLAG
+  GENERATE_MIPS = 1
+  SHARED = 2
+  TEXTURECUBE = 4
+  DRAWINDIRECT_ARGS = 16
+  BUFFER_ALLOW_RAW_VIEWS = 32
+  BUFFER_STRUCTURED = 64
+  RESOURCE_CLAMP = 128
+  SHARED_KEYEDMUTEX = 256
+  GDI_COMPATIBLE = 512
+  SHARED_NTHANDLE = 2048
+  RESTRICTED_CONTENT = 4096
+  RESTRICT_SHARED_RESOURCE = 8192
+  RESTRICT_SHARED_RESOURCE_DRIVER = 16384
+  GUARDED = 32768
+  TILE_POOL = 131072
+  TILED = 262144
+  HW_PROTECTED = 524288
+  SHARED_DISPLAYABLE = 1048576
+  SHARED_EXCLUSIVE_WRITER = 2097152
+  NO_SHADER_ACCESS = 4194304
+enum D3D11_RTV_DIMENSION
+  UNKNOWN = 0
+  BUFFER = 1
+  TEXTURE1D = 2
+  TEXTURE1DARRAY = 3
+  TEXTURE2D = 4
+  TEXTURE2DARRAY = 5
+  TEXTURE2DMS = 6
+  TEXTURE2DMSARRAY = 7
+  TEXTURE3D = 8
+enum D3D11_STENCIL_OP
+  KEEP = 1
+  ZERO = 2
+  REPLACE = 3
+  INCR_SAT = 4
+  DECR_SAT = 5
+  INVERT = 6
+  INCR = 7
+  DECR = 8
+enum D3D11_TEXTURE_ADDRESS_MODE
+  WRAP = 1
+  MIRROR = 2
+  CLAMP = 3
+  BORDER = 4
+  MIRROR_ONCE = 5
+enum D3D11_UAV_DIMENSION
+  UNKNOWN = 0
+  BUFFER = 1
+  TEXTURE1D = 2
+  TEXTURE1DARRAY = 3
+  TEXTURE2D = 4
+  TEXTURE2DARRAY = 5
+  TEXTURE3D = 8
+enum D3D11_USAGE
+  DEFAULT = 0
+  IMMUTABLE = 1
+  DYNAMIC = 2
+  STAGING = 3
+struct D3D11_BLEND_DESC
+  AlphaToCoverageEnable: bool
+  IndependentBlendEnable: bool
+  RenderTarget: D3D11_RENDER_TARGET_BLEND_DESC[8]
+struct D3D11_BOX
+  left: uint
+  top: uint
+  front: uint
+  right: uint
+  bottom: uint
+  back: uint
+struct D3D11_BUFFEREX_SRV
+  FirstElement: uint
+  NumElements: uint
+  Flags: uint
+struct D3D11_BUFFER_DESC
+  ByteWidth: uint
+  Usage: D3D11_USAGE
+  BindFlags: uint
+  CPUAccessFlags: uint
+  MiscFlags: uint
+  StructureByteStride: uint
+struct D3D11_BUFFER_RTV
+  Anonymous: D3D11_BUFFER_RTV_Anonymous
+  Anonymous: D3D11_BUFFER_RTV_Anonymous
+union D3D11_BUFFER_RTV_Anonymous
+  NumElements: uint
+  ElementWidth: uint
+struct D3D11_BUFFER_SRV
+  Anonymous: D3D11_BUFFER_SRV_Anonymous
+  Anonymous: D3D11_BUFFER_SRV_Anonymous
+union D3D11_BUFFER_SRV_Anonymous
+  NumElements: uint
+  ElementWidth: uint
+struct D3D11_BUFFER_UAV
+  FirstElement: uint
+  NumElements: uint
+  Flags: uint
+struct D3D11_COUNTER_DESC
+  Counter: D3D11_COUNTER
+  MiscFlags: uint
+struct D3D11_COUNTER_INFO
+  LastDeviceDependentCounter: D3D11_COUNTER
+  NumSimultaneousCounters: uint
+  NumDetectableParallelUnits: byte
+struct D3D11_DEPTH_STENCILOP_DESC
+  StencilFailOp: D3D11_STENCIL_OP
+  StencilDepthFailOp: D3D11_STENCIL_OP
+  StencilPassOp: D3D11_STENCIL_OP
+  StencilFunc: D3D11_COMPARISON_FUNC
+struct D3D11_DEPTH_STENCIL_DESC
+  DepthEnable: bool
+  DepthWriteMask: D3D11_DEPTH_WRITE_MASK
+  DepthFunc: D3D11_COMPARISON_FUNC
+  StencilEnable: bool
+  StencilReadMask: byte
+  StencilWriteMask: byte
+  FrontFace: D3D11_DEPTH_STENCILOP_DESC
+  BackFace: D3D11_DEPTH_STENCILOP_DESC
+struct D3D11_DEPTH_STENCIL_VIEW_DESC
+  Format: DXGI_FORMAT
+  ViewDimension: D3D11_DSV_DIMENSION
+  Flags: uint
+  Anonymous: D3D11_DEPTH_STENCIL_VIEW_DESC_Anonymous
+union D3D11_DEPTH_STENCIL_VIEW_DESC_Anonymous
+  Texture1D: D3D11_TEX1D_DSV
+  Texture1DArray: D3D11_TEX1D_ARRAY_DSV
+  Texture2D: D3D11_TEX2D_DSV
+  Texture2DArray: D3D11_TEX2D_ARRAY_DSV
+  Texture2DMS: D3D11_TEX2DMS_DSV
+  Texture2DMSArray: D3D11_TEX2DMS_ARRAY_DSV
+struct D3D11_FEATURE_DATA_D3D11_OPTIONS
+  OutputMergerLogicOp: bool
+  UAVOnlyRenderingForcedSampleCount: bool
+  DiscardAPIsSeenByDriver: bool
+  FlagsForUpdateAndCopySeenByDriver: bool
+  ClearView: bool
+  CopyWithOverlap: bool
+  ConstantBufferPartialUpdate: bool
+  ConstantBufferOffsetting: bool
+  MapNoOverwriteOnDynamicConstantBuffer: bool
+  MapNoOverwriteOnDynamicBufferSRV: bool
+  MultisampleRTVWithForcedSampleCountOne: bool
+  SAD4ShaderInstructions: bool
+  ExtendedDoublesShaderInstructions: bool
+  ExtendedResourceSharing: bool
+struct D3D11_FEATURE_DATA_FORMAT_SUPPORT
+  InFormat: DXGI_FORMAT
+  OutFormatSupport: uint
+struct D3D11_FEATURE_DATA_THREADING
+  DriverConcurrentCreates: bool
+  DriverCommandLists: bool
+struct D3D11_INPUT_ELEMENT_DESC
+  SemanticName: cstr
+  SemanticIndex: uint
+  Format: DXGI_FORMAT
+  InputSlot: uint
+  AlignedByteOffset: uint
+  InputSlotClass: D3D11_INPUT_CLASSIFICATION
+  InstanceDataStepRate: uint
+struct D3D11_MAPPED_SUBRESOURCE
+  pData: void*
+  RowPitch: uint
+  DepthPitch: uint
+struct D3D11_QUERY_DATA_TIMESTAMP_DISJOINT
+  Frequency: ulong
+  Disjoint: bool
+struct D3D11_QUERY_DESC
+  Query: D3D11_QUERY
+  MiscFlags: uint
+struct D3D11_RASTERIZER_DESC
+  FillMode: D3D11_FILL_MODE
+  CullMode: D3D11_CULL_MODE
+  FrontCounterClockwise: bool
+  DepthBias: int
+  DepthBiasClamp: float
+  SlopeScaledDepthBias: float
+  DepthClipEnable: bool
+  ScissorEnable: bool
+  MultisampleEnable: bool
+  AntialiasedLineEnable: bool
+struct D3D11_RENDER_TARGET_BLEND_DESC
+  BlendEnable: bool
+  SrcBlend: D3D11_BLEND
+  DestBlend: D3D11_BLEND
+  BlendOp: D3D11_BLEND_OP
+  SrcBlendAlpha: D3D11_BLEND
+  DestBlendAlpha: D3D11_BLEND
+  BlendOpAlpha: D3D11_BLEND_OP
+  RenderTargetWriteMask: byte
+struct D3D11_RENDER_TARGET_VIEW_DESC
+  Format: DXGI_FORMAT
+  ViewDimension: D3D11_RTV_DIMENSION
+  Anonymous: D3D11_RENDER_TARGET_VIEW_DESC_Anonymous
+union D3D11_RENDER_TARGET_VIEW_DESC_Anonymous
+  Buffer: D3D11_BUFFER_RTV
+  Texture1D: D3D11_TEX1D_RTV
+  Texture1DArray: D3D11_TEX1D_ARRAY_RTV
+  Texture2D: D3D11_TEX2D_RTV
+  Texture2DArray: D3D11_TEX2D_ARRAY_RTV
+  Texture2DMS: D3D11_TEX2DMS_RTV
+  Texture2DMSArray: D3D11_TEX2DMS_ARRAY_RTV
+  Texture3D: D3D11_TEX3D_RTV
+struct D3D11_SAMPLER_DESC
+  Filter: D3D11_FILTER
+  AddressU: D3D11_TEXTURE_ADDRESS_MODE
+  AddressV: D3D11_TEXTURE_ADDRESS_MODE
+  AddressW: D3D11_TEXTURE_ADDRESS_MODE
+  MipLODBias: float
+  MaxAnisotropy: uint
+  ComparisonFunc: D3D11_COMPARISON_FUNC
+  BorderColor: float[4]
+  MinLOD: float
+  MaxLOD: float
+struct D3D11_SHADER_RESOURCE_VIEW_DESC
+  Format: DXGI_FORMAT
+  ViewDimension: D3D_SRV_DIMENSION
+  Anonymous: D3D11_SHADER_RESOURCE_VIEW_DESC_Anonymous
+union D3D11_SHADER_RESOURCE_VIEW_DESC_Anonymous
+  Buffer: D3D11_BUFFER_SRV
+  Texture1D: D3D11_TEX1D_SRV
+  Texture1DArray: D3D11_TEX1D_ARRAY_SRV
+  Texture2D: D3D11_TEX2D_SRV
+  Texture2DArray: D3D11_TEX2D_ARRAY_SRV
+  Texture2DMS: D3D11_TEX2DMS_SRV
+  Texture2DMSArray: D3D11_TEX2DMS_ARRAY_SRV
+  Texture3D: D3D11_TEX3D_SRV
+  TextureCube: D3D11_TEXCUBE_SRV
+  TextureCubeArray: D3D11_TEXCUBE_ARRAY_SRV
+  BufferEx: D3D11_BUFFEREX_SRV
+struct D3D11_SO_DECLARATION_ENTRY
+  Stream: uint
+  SemanticName: cstr
+  SemanticIndex: uint
+  StartComponent: byte
+  ComponentCount: byte
+  OutputSlot: byte
+struct D3D11_SUBRESOURCE_DATA
+  pSysMem: void*
+  SysMemPitch: uint
+  SysMemSlicePitch: uint
+struct D3D11_TEX1D_ARRAY_DSV
+  MipSlice: uint
+  FirstArraySlice: uint
+  ArraySize: uint
+struct D3D11_TEX1D_ARRAY_RTV
+  MipSlice: uint
+  FirstArraySlice: uint
+  ArraySize: uint
+struct D3D11_TEX1D_ARRAY_SRV
+  MostDetailedMip: uint
+  MipLevels: uint
+  FirstArraySlice: uint
+  ArraySize: uint
+struct D3D11_TEX1D_ARRAY_UAV
+  MipSlice: uint
+  FirstArraySlice: uint
+  ArraySize: uint
+struct D3D11_TEX1D_DSV
+  MipSlice: uint
+struct D3D11_TEX1D_RTV
+  MipSlice: uint
+struct D3D11_TEX1D_SRV
+  MostDetailedMip: uint
+  MipLevels: uint
+struct D3D11_TEX1D_UAV
+  MipSlice: uint
+struct D3D11_TEX2DMS_ARRAY_DSV
+  FirstArraySlice: uint
+  ArraySize: uint
+struct D3D11_TEX2DMS_ARRAY_RTV
+  FirstArraySlice: uint
+  ArraySize: uint
+struct D3D11_TEX2DMS_ARRAY_SRV
+  FirstArraySlice: uint
+  ArraySize: uint
+struct D3D11_TEX2DMS_DSV
+  UnusedField_NothingToDefine: uint
+struct D3D11_TEX2DMS_RTV
+  UnusedField_NothingToDefine: uint
+struct D3D11_TEX2DMS_SRV
+  UnusedField_NothingToDefine: uint
+struct D3D11_TEX2D_ARRAY_DSV
+  MipSlice: uint
+  FirstArraySlice: uint
+  ArraySize: uint
+struct D3D11_TEX2D_ARRAY_RTV
+  MipSlice: uint
+  FirstArraySlice: uint
+  ArraySize: uint
+struct D3D11_TEX2D_ARRAY_SRV
+  MostDetailedMip: uint
+  MipLevels: uint
+  FirstArraySlice: uint
+  ArraySize: uint
+struct D3D11_TEX2D_ARRAY_UAV
+  MipSlice: uint
+  FirstArraySlice: uint
+  ArraySize: uint
+struct D3D11_TEX2D_DSV
+  MipSlice: uint
+struct D3D11_TEX2D_RTV
+  MipSlice: uint
+struct D3D11_TEX2D_SRV
+  MostDetailedMip: uint
+  MipLevels: uint
+struct D3D11_TEX2D_UAV
+  MipSlice: uint
+struct D3D11_TEX3D_RTV
+  MipSlice: uint
+  FirstWSlice: uint
+  WSize: uint
+struct D3D11_TEX3D_SRV
+  MostDetailedMip: uint
+  MipLevels: uint
+struct D3D11_TEX3D_UAV
+  MipSlice: uint
+  FirstWSlice: uint
+  WSize: uint
+struct D3D11_TEXCUBE_ARRAY_SRV
+  MostDetailedMip: uint
+  MipLevels: uint
+  First2DArrayFace: uint
+  NumCubes: uint
+struct D3D11_TEXCUBE_SRV
+  MostDetailedMip: uint
+  MipLevels: uint
+struct D3D11_TEXTURE1D_DESC
+  Width: uint
+  MipLevels: uint
+  ArraySize: uint
+  Format: DXGI_FORMAT
+  Usage: D3D11_USAGE
+  BindFlags: uint
+  CPUAccessFlags: uint
+  MiscFlags: uint
+struct D3D11_TEXTURE2D_DESC
+  Width: uint
+  Height: uint
+  MipLevels: uint
+  ArraySize: uint
+  Format: DXGI_FORMAT
+  SampleDesc: DXGI_SAMPLE_DESC
+  Usage: D3D11_USAGE
+  BindFlags: uint
+  CPUAccessFlags: uint
+  MiscFlags: uint
+struct D3D11_TEXTURE3D_DESC
+  Width: uint
+  Height: uint
+  Depth: uint
+  MipLevels: uint
+  Format: DXGI_FORMAT
+  Usage: D3D11_USAGE
+  BindFlags: uint
+  CPUAccessFlags: uint
+  MiscFlags: uint
+struct D3D11_UNORDERED_ACCESS_VIEW_DESC
+  Format: DXGI_FORMAT
+  ViewDimension: D3D11_UAV_DIMENSION
+  Anonymous: D3D11_UNORDERED_ACCESS_VIEW_DESC_Anonymous
+union D3D11_UNORDERED_ACCESS_VIEW_DESC_Anonymous
+  Buffer: D3D11_BUFFER_UAV
+  Texture1D: D3D11_TEX1D_UAV
+  Texture1DArray: D3D11_TEX1D_ARRAY_UAV
+  Texture2D: D3D11_TEX2D_UAV
+  Texture2DArray: D3D11_TEX2D_ARRAY_UAV
+  Texture3D: D3D11_TEX3D_UAV
+struct D3D11_VIEWPORT
+  TopLeftX: float
+  TopLeftY: float
+  Width: float
+  Height: float
+  MinDepth: float
+  MaxDepth: float
+const D3D11_APPEND_ALIGNED_ELEMENT: uint = -1
+const D3D11_SIMULTANEOUS_RENDER_TARGET_COUNT: uint = 8
+const D3D11_REQ_TEXTURE2D_U_OR_V_DIMENSION: uint = 16384
+const D3D11_REQ_TEXTURE3D_U_V_OR_W_DIMENSION: uint = 2048
+const D3D11_REQ_TEXTURE2D_ARRAY_AXIS_DIMENSION: uint = 2048
+const D3D11_SDK_VERSION: uint = 7
+const D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT: uint = 14
+const D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT: uint = 128
+const D3D11_COMMONSHADER_SAMPLER_SLOT_COUNT: uint = 16
+const D3D11_1_UAV_SLOT_COUNT: uint = 64
+const D3D11_PS_CS_UAV_REGISTER_COUNT: uint = 8
+const D3D11_REQ_CONSTANT_BUFFER_ELEMENT_COUNT: uint = 4096
+const D3D11_CS_DISPATCH_MAX_THREAD_GROUPS_PER_DIMENSION: uint = 65535
+const D3D11_MAX_MAXANISOTROPY: uint = 16
+const D3D11_KEEP_RENDER_TARGETS_AND_DEPTH_STENCIL: uint = -1
+const D3DCOMPILE_OPTIMIZATION_LEVEL3: uint = 32768
+const D3DCOMPILE_ENABLE_STRICTNESS: uint = 2048
+const D3DCOMPILE_PACK_MATRIX_COLUMN_MAJOR: uint = 16
+const D3DCOMPILE_SKIP_VALIDATION: uint = 2
